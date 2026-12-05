@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseLens AI — Precision Contactless rPPG Vitals Platform</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>PulseLens AI</h1>
+        <p>Precision Contactless rPPG Vitals &amp; Stress Monitoring Platform</p>
+      </div>
+      <div class="header-right">
+        <div class="badges">
+          <div class="spec-badge" id="trackerModeBadge">468-Pt Face Mesh + POS</div>
+          <div class="privacy-badge">100% On-Device Video</div>
+        </div>
+        <div class="user-bar">
+          <span id="userGreeting" class="user-pill">Loading...</span>
+          <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="input-row">
+          <input type="text" id="subjectName" placeholder="Participant / Judge Name (e.g., Judge 1)" />
+        </div>
+
+        <div class="video-wrap">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="status-bar">
+          <span id="statusText">Align face inside frame to lock forehead &amp; cheek ROIs</span>
+          <div class="pills">
+            <span class="pill" id="sqiBadge">SQI: --</span>
+            <span class="pill" id="fpsBadge">FPS: --</span>
+            <span class="pill" id="lightQuality">Light: Waiting</span>
+          </div>
+        </div>
+
+        <div class="progress-wrap"><div class="progress-fill" id="scanProgress"></div></div>
+
+        <div class="controls">
+          <button id="startBtn">Start 30s Scan</button>
+          <button id="stopBtn" disabled>Stop</button>
+          <button id="saveBtn" disabled>Save to DB</button>
+          <button id="exportBtn" disabled>Download Report</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="metrics">
+          <div class="metric-box">
+            <div class="metric-label">Heart Rate</div>
+            <div class="metric-val" id="bpmVal">--</div>
+            <div class="metric-unit" id="fftSub">BPM (FFT: --)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">HRV (RMSSD)</div>
+            <div class="metric-val" id="hrvVal" style="color: var(--emerald);">--</div>
+            <div class="metric-unit">ms (100Hz Grid)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Stress Index</div>
+            <div class="metric-val" id="stressVal" style="color: var(--amber);">--</div>
+            <div class="metric-unit" id="stressLabel">0–100 Scale</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="ppgChart"></canvas>
+        </div>
+
+        <div class="history-section">
+          <div class="history-header">
+            <h3>Your Private Screening History (SQLite)</h3>
+            <button id="refreshHistoryBtn" class="mini-btn" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>BPM</th>
+                  <th>HRV</th>
+                  <th>Stress</th>
+                  <th>Quality</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody">
+                <tr><td colspan="6" style="text-align:center; color: var(--muted);">Loading records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="procCanvas" width="160" height="120" style="display:none;"></canvas>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseLens AI — Sign In / Create Account</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand">
+          <h1>PulseLens AI</h1>
+          <p>Contactless Browser rPPG Vitals &amp; Stress Platform</p>
+        </div>
+        <div class="privacy-badge" style="margin-top: 10px; display: inline-block;">
+          100% On-Device Video • Private Health Vault
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn active" type="button">Sign In</button>
+        <button id="tabRegister" class="tab-btn" type="button">Create Account</button>
+      </div>
+
+      <div id="authError" class="alert-box error" style="display:none;"></div>
+      <div id="authSuccess" class="alert-box success" style="display:none;"></div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="primary-btn">Sign In to Dashboard</button>
+        <button type="button" id="demoFillBtn" class="secondary-btn">Use Demo Account (demo@pulselens.ai)</button>
+      </form>
+
+      <form id="registerForm" class="auth-form" style="display:none;">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g., Aarav Sharma" minlength="2" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password (min 6 characters)</label>
+          <input type="password" id="regPassword" placeholder="Create a strong password" minlength="6" required />
+        </div>
+        <button type="submit" id="regSubmitBtn" class="primary-btn">Create Account &amp; Continue</button>
+      </form>
+
+      <p class="auth-footer-note">
+        Your webcam feed is processed strictly inside your browser's local RAM. Only numeric vital summaries are saved to your private account.
+      </p>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>
